@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Task;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class TaskController extends Controller
+{
+    public function index(): JsonResponse
+    {
+        return response()->json(['data' => Task::latest()->get()]);
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'status' => 'in:pending,in_progress,completed',
+            'due_date' => 'nullable|date',
+        ]);
+
+        $task = Task::create($validated);
+
+        return response()->json(['data' => $task], 201);
+    }
+
+    public function update(Request $request, Task $task): JsonResponse
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'status' => 'in:pending,in_progress,completed',
+            'due_date' => 'nullable|date',
+        ]);
+
+        $task->update($validated);
+
+        return response()->json(['data' => $task]);
+    }
+
+    public function destroy(Task $task): JsonResponse
+    {
+        $task->delete();
+
+        return response()->json(null, 204);
+    }
+}
