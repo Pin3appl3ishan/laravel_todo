@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/items', [ItemController::class, 'index']);
+Route::apiResource('tasks', TaskController::class)->names('api.tasks');
